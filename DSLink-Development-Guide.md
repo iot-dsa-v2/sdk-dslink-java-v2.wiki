@@ -1,7 +1,3 @@
-# DSLink Java Developer Guide
-
-[Home](https://github.com/iot-dsa-v2/sdk-dslink-java-v2) • [Javadoc](https://jitpack.io/com/github/iot-dsa-v2/sdk-dslink-java-v2/dslink-v2/v0.33.0/javadoc/)
-
 ## Warning
 
 Only use org.iot.dsa APIs, do not use or depend on anything in the com.* packages.  
