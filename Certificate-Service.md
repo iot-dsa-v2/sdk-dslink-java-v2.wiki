@@ -1,4 +1,3 @@
-# Certificate Service
 The `sys/Certificates` node provides several certificate-related services
 
 ## Local Keystore 
