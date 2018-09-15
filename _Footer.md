@@ -1,1 +1,1 @@
-[Home](https://github.com/iot-dsa-v2/sdk-dslink-java-v2) • [Javadoc](https://jitpack.io/com/github/iot-dsa-v2/sdk-dslink-java-v2/dslink-v2/master-SNAPSHOT/javadoc/)
+[SDK Home](https://github.com/iot-dsa-v2/sdk-dslink-java-v2) • [SDK Javadoc](https://jitpack.io/com/github/iot-dsa-v2/sdk-dslink-java-v2/dslink-v2/master-SNAPSHOT/javadoc/) • [iot-dsa.org](https://iot-dsa.org)
