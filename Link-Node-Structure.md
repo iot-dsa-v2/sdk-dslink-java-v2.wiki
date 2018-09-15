@@ -1,0 +1,1 @@
+Node organization common to all links
