@@ -34,36 +34,26 @@ recommended you get that running within a broker before continuing with this doc
 Nodes are where application specific logic is bound to the link architecture.  Node developers
 will use various life cycle callbacks to trigger their logic.
 
-First you must create a root main node.  It is the hook for the rest of your functionality.  
-The convention is to name it MainNode, but make sure it is in a unique package so that multiple links
-can be run in the same process. 
-
-Then you will probably create additional nodes that will be descendants in the tree rooted by your 
-main node.
+First you must create a main node.  It is the hook for the rest of your functionality.  Then you will probably create additional nodes that will be descendants in the tree rooted by your main node.
 
 ### Main Node
 
-All links require a main node and it must subclass 
-[org.iot.dsa.dslink.DSMainNode](https://iot-dsa-v2.github.io/sdk-dslink-java-v2/javadoc/index.html?org/iot/dsa/dslink/DSMainNode.html). 
-The convention is to name the class MainNode and the package must be unique from any other 
+All links require a main node and it must subclass [org.iot.dsa.dslink.DSMainNode](https://jitpack.io/com/github/iot-dsa-v2/sdk-dslink-java-v2/dslink-v2/master-SNAPSHOT/javadoc/org/iot/dsa/dslink/DSMainNode.html). 
+The convention is to name the class MainNode and it's package must be unique from any other 
 MainNodes (other links) so multiple links can be run in the same process.
 
 When a link launches the first time, the type of the main node is looked up **dslink.json**.
-The config _handler_class_ must store the fully qualified class name of the root node.  After the first 
-launch, the configuration database is serialized and the _handler_class_ config will longer have an 
-impact.
+The config _handler_class_ must store the fully qualified class name of the root node.
 
 ### Additional Nodes
 
-[org.iot.dsa.node.DSNode](https://iot-dsa-v2.github.io/sdk-dslink-java-v2/javadoc/index.html?org/iot/dsa/node/DSNode.html) 
-is the organizational unit of a link.  It can contain values, actions and other nodes.  Most if not
-all of a link's custom functionality will be implemented as DSNode subclasses.
+[org.iot.dsa.node.DSNode](https://jitpack.io/com/github/iot-dsa-v2/sdk-dslink-java-v2/dslink-v2/master-SNAPSHOT/javadoc/org/iot/dsa/node/DSNode.html) is the organizational unit of a link.  It can contain values, actions, topics and other nodes.  Most if not all of a link's custom functionality will be implemented as DSNode subclasses.
 
-Subclassing DSNode requires to key steps:
+Subclassing DSNode requires these key steps:
 
 1. Have a public non-arg constructor.
-2. Configure the default chile nodes, values and actions.
-2. Use life cycle callbacks to trigger custom functionality.
+2. Declare the permanent child nodes, values, actions and topics and provide the default instance for each.
+2. Override life cycle callbacks (onXXX) to trigger custom functionality.
 
 ### Constructors
 
@@ -73,8 +63,7 @@ instantiated when deserializing the configuration database.
 ### Defaults
 
 Every subclass of DSNode has a private default instance, all other instances are copies of the 
-default instance.  It is an instanced based inheritance scheme that will allow subtypes to remove or
-reorder 'fields' declared in super classes. 
+default instance.  The purpose of this is to reduce memory usage because until a child value is changed, every instance of a node will reference the default values.
 
 Since there is a default instance in memory, You should never perform application logic unless 
 triggered by a callback and your node is running (started or stable).
@@ -85,7 +74,7 @@ the declareDefaults method.  The method should:
 1. Call super.declareDefaults().  It's not always necessary but it's safest to do so.
 2. Call DSNode.declareDefault(String name, DSIObject child) for each non-removable child.  Do not 
 add dynamic children in declareDefaults, because if they are removed, they will be re-added the 
-next time the link is restarted.
+next time the configuration database is deserialized.
 
 ```java
     @Override
@@ -104,9 +93,9 @@ declared default are omitted.  This has two benefits:
 2. Default values can be modified in code and all existing databases with values at the default 
 will be automatically upgraded the next time the updated class is loaded. 
 
-### Node Lifecycle
+### Node Life Cycle
 
-It is important to know the application lifecycle.  Use lifecycle callbacks to trigger custom link
+It is important to know the application life cycle.  Use life cycle callbacks to trigger custom link
 functionality.  
 
 _Nodes should not execute any application logic unless they are running (started or stable)._
@@ -143,7 +132,7 @@ When in doubt of whether to use onStarted or onStable, use onStable.
 
 When a node is stable, there are several callbacks for various state changes.  All callbacks
 begin with **on** such as _onChildAdded()_.  See the 
-[DSNode Javadoc](https://iot-dsa-v2.github.io/sdk-dslink-java-v2/javadoc/index.html?org/iot/dsa/node/DSNode.html) 
+[DSNode Javadoc](https://jitpack.io/com/github/iot-dsa-v2/sdk-dslink-java-v2/dslink-v2/master-SNAPSHOT/javadoc/org/iot/dsa/node/DSNode.html) 
 for a complete list.
 
 ### Subscriptions
