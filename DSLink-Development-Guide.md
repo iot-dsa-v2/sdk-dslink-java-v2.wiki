@@ -4,7 +4,7 @@ Only use org.iot.dsa APIs, do not use or depend on anything in the com.* package
 
 Please utilize the 
 [Javadocs](https://jitpack.io/com/github/iot-dsa-v2/sdk-dslink-java-v2/dslink-v2/v0.33.0/javadoc/)
-for the core sdk.  It's not perfect, but the more it is referenced, the better it will get.
+for the core sdk.  They're not perfect, but the more they're used, they better they'll get.
 
 ## Overview
 
