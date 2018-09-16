@@ -30,8 +30,9 @@ Key objectives of this SDK:
 
 These are the major steps you'll take when creating a link:
 
-1. Copy example link.
-2. Create application nodes.
+1. Copy and customize the example link.
+2. Create a main node.
+3. Create additional nodes for configuration.
 
 ## Copy Example Link
 
@@ -40,13 +41,13 @@ Copy the
 project to create a new repository.  It's README provides
 detailed instructions for customization.
 
-The example link is a very simple but fully functioning link with a single root node.  It is 
+The example link is a very simple but fully functioning link with a single main node.  It is 
 recommended you get that running within a broker before continuing with this documentation.
 
 ## Create Application Nodes
 
 Nodes are where application specific logic is bound to the link architecture.  Node developers
-will use various lifecycle callbacks to trigger their logic.
+will use various life cycle callbacks to trigger their logic.
 
 First you must create a root application node.  It is the hook for the rest of your functionality.  
 The convention is to name it MainNode, but make sure it is in a unique package so that multiple links
@@ -57,10 +58,10 @@ main node.
 
 ### Main Node
 
-All links require a single root data node and it must subclass 
+All links require a main node and it must subclass 
 [org.iot.dsa.dslink.DSMainNode](https://iot-dsa-v2.github.io/sdk-dslink-java-v2/javadoc/index.html?org/iot/dsa/dslink/DSMainNode.html). 
-The convention is to name the class MainNode but the package must be unique from any other 
-MainNodes (other links) so that multiple links can be run in the same process.
+The convention is to name the class MainNode and the package must be unique from any other 
+MainNodes (other links) so multiple links can be run in the same process.
 
 When a link launches the first time, the type of the main node is looked up **dslink.json**.
 The config _handler_class_ must store the fully qualified class name of the root node.  After the first 
@@ -75,8 +76,9 @@ all of a link's custom functionality will be implemented as DSNode subclasses.
 
 Subclassing DSNode requires to key steps:
 
-1. Configure the default children (nodes, values and actions).
-2. Use various lifecycle callbacks to trigger custom functionality.
+1. Have a public non-arg constructor.
+2. Configure the default chile nodes, values and actions.
+2. Use life cycle callbacks to trigger custom functionality.
 
 ### Constructors
 
