@@ -10,29 +10,14 @@ for the core sdk.  It's not perfect, but the more it is referenced, the better i
 
 The purpose of this document is to guide the reader through the development of Java DSA links using
 this SDK. Developers will build links using the org.iot.dsa.* packages found in 
-dslink-core sub-project.
-
-Key objectives of this SDK:
-
-  - Pluggable architecture:
-    - Protocol independence.  Primarily to support DSA V1 and V2.
-    - Transport independence.  Websockets, plain sockets, http, and whatever else comes along.
-  - Support multiple Java links in the same process.
-  - Support JDK 1.6 for Distech Controls.
-  - High performance for activities such as video streaming.
-  - Support very large configuration databases (100K+ points).
-  - Support poll on demand whenever possible.
-  - 3rd party library independence.  Some environments such as Niagara provide transport libraries 
-    while others do not.  SLF4J and Netty were explicitly bound to the original SDK but can not be 
-    used in Niagara because of it's very strict Security Manager.
+the dslink-v2 module.
 
 ## Creating a Link
 
 These are the major steps you'll take when creating a link:
 
-1. Copy and customize the example link.
-2. Create a main node.
-3. Create additional nodes for configuration.
+1. Copy the example link.
+2. Create nodes.
 
 ## Copy Example Link
 
@@ -44,12 +29,12 @@ detailed instructions for customization.
 The example link is a very simple but fully functioning link with a single main node.  It is 
 recommended you get that running within a broker before continuing with this documentation.
 
-## Create Application Nodes
+## Create Nodes
 
 Nodes are where application specific logic is bound to the link architecture.  Node developers
 will use various life cycle callbacks to trigger their logic.
 
-First you must create a root application node.  It is the hook for the rest of your functionality.  
+First you must create a root main node.  It is the hook for the rest of your functionality.  
 The convention is to name it MainNode, but make sure it is in a unique package so that multiple links
 can be run in the same process. 
 
