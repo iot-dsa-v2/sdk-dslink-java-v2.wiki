@@ -1,3 +1,5 @@
+[[Home]]
+
 Developer Docs
 - [[DSLink Development Guide]]
 - [[Object Model]]
