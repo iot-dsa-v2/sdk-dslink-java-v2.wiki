@@ -1,9 +1,9 @@
-This SDK defines an object model building a node hierarchy (configuration database) and binds the hierarchy to DSA with a protocol implementation.
+This SDK is used for building a node hierarchy (configuration database) and exposing it via the DSA protocol.
 
 Key objectives:
 
 - Pluggable architecture:
-  - Protocol independence. Primarily to support DSA V1 and V2.
+  - Protocol independence. Primarily to support DSA V1 and V2 but also has to model remote systems such as device fieldbuses and web services.
   - Transport independence. Websockets, plain sockets, http, and whatever else comes along.
 - Support multiple Java links in the same process.
 - Support JDK 1.6 for Distech Controls.
