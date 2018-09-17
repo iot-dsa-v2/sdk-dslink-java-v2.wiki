@@ -10,7 +10,7 @@ The important nodes are:
       - Subscriptions
 
 ## Connection
-The connection manages are reconnect loop and is responsible for creating the transport and session.
+The connection manages a reconnect loop and is responsible for creating the transport and session.
 
 ## Transport
 The transport is responsible for reading and writing directly to a network connection.  The default implementation is uses Tyrus which is the reference implementation of the Java websocket API.  Environments such as Jetty already have a websocket implementation so those can be used instead.
