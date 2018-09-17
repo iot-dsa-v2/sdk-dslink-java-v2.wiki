@@ -20,4 +20,4 @@ This interface is used for data (Strings, ints, timestamps, etc).  There is a sp
 Actions expose functions to DSA.
 
 ## DSTopic
-Topics can be subscribed to for event notification.  Topics are internal to a link and have not correspondence to DSA.
+Topics can be subscribed to for event notification.  Topics are internal to a link and have no correspondence to DSA.
