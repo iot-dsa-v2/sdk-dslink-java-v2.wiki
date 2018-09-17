@@ -24,6 +24,9 @@ Manages backing up the configuration database.
 ### Certificates
 Manage the link certificate as well as the trust store.
 
+### Connection
+The DSA protocol implementation and connection to the upstream broker.
+
 ### Logging
 Fine grained log management.
 
