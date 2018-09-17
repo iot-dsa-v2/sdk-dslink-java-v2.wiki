@@ -1,4 +1,4 @@
-This SDK is used for building a node hierarchy (configuration database) to model a system and make it available to DSA.  The DSA protocol is already implemented, all you have to do is create a hierarchy to represent what you want exposed to DSA.
+This SDK is used for building a node hierarchy (configuration database) to model a system and make it available to DSA. 
 
 ## Objectives
 
