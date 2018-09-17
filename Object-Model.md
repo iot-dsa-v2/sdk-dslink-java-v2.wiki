@@ -1,12 +1,14 @@
-# Core Types
+## Overview
 This describes the object model is used to create a DSLink configuration database.  A configuration database is a hierarchy of nodes, values, actions and topics that encapsulate the unique functionality of any given DSLink.
 
+- DSIObject
+  - DSNode
+  - DSIValue
+  - DSAction
+  - DSTopic
+
 ## DSIObject
-Everything mounted in the node configuration database implements the DSIObject interface.  The DSIObject implementations are:
-- DSNode
-- DSIValue
-- DSAction
-- DSTopic
+Everything mounted in the node configuration database implements the DSIObject interface.
 
 ## DSNode
 DSNode is the primary organizational unit of the model.  It can contain all of the other object types including other DSNodes.  Almost all custom link functionality will be implemented in DSNode subclasses.
