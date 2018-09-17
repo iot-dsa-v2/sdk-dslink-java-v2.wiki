@@ -5,6 +5,7 @@ While each link has a unique purpose and will have a unique node hierarchy, ther
   - sys
     - Backups
     - Certificates
+    - Connection
     - Logging
     - Profiler
 
