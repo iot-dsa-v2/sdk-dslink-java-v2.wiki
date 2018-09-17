@@ -1,6 +1,6 @@
 The DSA protocol is implemented as a hierarchy of nodes located a /sys/Connection.
 
-The primary structure is:
+The important nodes are:
 - Connection
   - Transport
   - Session
