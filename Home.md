@@ -1,4 +1,4 @@
-This SDK is used for building a node hierarchy (configuration database) to model a system and make it available to DSA. 
+This SDK is used for building a node hierarchy (configuration database) to model systems and make them available to DSA. 
 
 ## Objectives
 
