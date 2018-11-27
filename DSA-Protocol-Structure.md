@@ -1,4 +1,4 @@
-The DSA protocol is implemented as a hierarchy of nodes located a /sys/Connection.
+The DSA protocol is implemented as a hierarchy of nodes located at /sys/Connection.
 
 The important nodes are:
 - Connection
