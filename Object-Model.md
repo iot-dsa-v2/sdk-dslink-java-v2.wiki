@@ -5,7 +5,7 @@ This describes the object model is used to create a DSLink configuration databas
   - DSNode
   - DSIValue
   - DSAction
-  - DSTopic
+  - DSITopic
 
 ## DSIObject
 Everything mounted in the node configuration database implements the DSIObject interface.
@@ -19,5 +19,5 @@ This interface is used for data (Strings, ints, timestamps, etc).  There is a sp
 ## DSAction
 Actions expose functions to DSA.
 
-## DSTopic
+## DSITopic
 Topics can be subscribed to for event notification.  Topics are internal to a link and have no correspondence to DSA.
