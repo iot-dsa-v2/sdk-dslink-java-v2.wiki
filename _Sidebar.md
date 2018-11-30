@@ -3,7 +3,7 @@
 Developer Docs
 - [[DSLink Development Guide]]
 - [[Object Model]]
--- [[Actions]]
+  - [[Actions]]
 - [[DSA Protocol Structure]]
 - [[Link File Structure]]
 - [[Link Node Structure]]
