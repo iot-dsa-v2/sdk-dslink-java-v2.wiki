@@ -24,9 +24,9 @@ node, use dynamic actions instead.
 Dynamic actions must be used to add actions to child values that are not DSNodes,
 but they can also be used for DSNodes.  
   
-Dynamic actions are not mounted in the node tree, therefore they use less memory.  
-This can be very important on common nodes in a link (such as points).  The
-one drawback is that the action has to be instantiated for every invocation.
+Dynamic actions are not mounted in the node tree, therefore they use less memory. 
+This can be very important on common nodes such as points.  The one drawback is 
+that the action has to be instantiated for every invocation.
 
 There are two methods to override, see the
 [javadoc](https://jitpack.io/com/github/iot-dsa-v2/sdk-dslink-java-v2/dslink-v2/master-SNAPSHOT/javadoc/org/iot/dsa/node/DSNode.html) 
