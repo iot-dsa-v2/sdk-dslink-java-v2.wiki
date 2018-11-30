@@ -76,11 +76,11 @@ That method returns a DSMetadata instance for additional metadata about the para
 
 # Result Types
 
-Actions must specify a result type:
+Actions can have different types of results:
 
     action.setResultType(ResultType.VALUES);
 
-The types of results are:
+The types are:
 * CLOSED_TABLE - A finite sized table whose stream is closed when the row cursor is complete.
 * OPEN_TABLE - A finite sized table whose stream is left open once the row cursor is complete. 
 Updates can be sent through the ActionInvocation instance passed to the invoke method.
