@@ -49,15 +49,21 @@ experience.
 ##   DSAction.EDIT_GROUP
 
 DSNode automatically adds actions such as Delete, Rename and Duplicate to
-this group.  If you want to create actions to edit values on your node, you
-should add them to this group (DSInfo.getMetaData().setActionGroup).  Some 
-recommended names for those kinds of edit actions are "Settings" or
+this group.  
+
+If you want to create actions to edit values on your node, you
+should add them to this group:
+
+    actionInfo.getMetaData().setActionGroup(DSAction.EDIT_GROUP).  
+
+Some recommended names for those kinds of edit actions are "Settings" or
 "Configuration".
 
 ##   DSAction.NEW_GROUP
 
-Actions that add new children should be in the New group.  However, if there is
-only a single new action there is no need for the group.
+Actions that add new children should be in the New group.  If there is
+only a single new action there is no need for the group, but consider providing the ability
+to organize with folders.
 
 # Parameters
 
