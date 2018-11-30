@@ -61,10 +61,12 @@ only a single new action there is no need for the group.
 
 # Parameters
 
-If an action requires parameters, use DSAction.addParameter to describe the parameters.
-Parameter metadata should at least have a name and type.
+If an action requires parameters, use DSAction.addParameter to describe the parameters:
 
-    action.addParameter("actionName", DSString.NULL, "This is action documentation.");
+    action.addParameter("actionName", DSString.NULL, "This is documentation.")
+          .setEditor(DSMetadata.STR_EDITOR_TEXT_AREA);
+
+That method returns a DSMetadata instance for additional metadata about the parameter.
 
 # Result Types
 
@@ -74,8 +76,8 @@ Actions must specify a result type:
 
 The types of results are:
 * CLOSED_TABLE - A finite sized table whose stream is closed when the row cursor is complete.
-* OPEN_TABLE - A finite sized table whose stream is left open one the initial row cursor is complete.  Updates
-* can be sent through the ActionInvocation instance passed to the invoke method.
+* OPEN_TABLE - A finite sized table whose stream is left open once the row cursor is complete. 
+Updates can be sent through the ActionInvocation instance passed to the invoke method.
 * VOID - The default value, does not need to be specified.
 * VALUES - A single row table whose stream will be closed after the row is sent.
 
