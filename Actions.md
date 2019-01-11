@@ -19,12 +19,12 @@ invoke.  This mechanism uses more memory because an action will have a
 DSInfo in every instance of the node.  If there will be many instances of a
 node, use dynamic actions instead.
 
-## DSNode.getDynamicActions/getDynamicAction
+## DSNode.getVirtualAction(s)
 
-Dynamic actions must be used to add actions to child values that are not DSNodes,
+Virtual actions must be used to add actions to child values that are not DSNodes,
 but they can also be used for DSNodes.  
   
-Dynamic actions are not mounted in the node tree, therefore they use less memory. 
+Virtual actions are not mounted in the node tree, therefore they use less memory. 
 This can be very important on common nodes such as points.  The one drawback is 
 that the action has to be instantiated for every invocation.
 
@@ -32,9 +32,9 @@ There are two methods to override, see the
 [javadoc](https://jitpack.io/com/github/iot-dsa-v2/sdk-dslink-java-v2/dslink-v2/master-SNAPSHOT/javadoc/org/iot/dsa/node/DSNode.html) 
 for details:
 
-    public DSInfo getDynamicAction(DSInfo target, String name);
+    public DSInfo getVirtualAction(DSInfo target, String name);
 
-    public void getDynamicActions(DSInfo target, Collection<String> bucket);
+    public void getVirtualActions(DSInfo target, Collection<String> bucket);
  
 The default implementations of those methods adds some actions for common
 edits such as delete and rename.
