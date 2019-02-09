@@ -17,11 +17,11 @@ Actions can be added by overriding methods on DSNode.
 Actions on nodes can be declared defaults and they are the fastest to
 invoke.  This mechanism uses more memory because an action will have a
 DSInfo in every instance of the node.  If there will be many instances of a
-node, use dynamic actions instead.
+node, use virtual actions instead.
 
 ## DSNode.getVirtualAction(s)
 
-Virtual actions must be used to add actions to child values that are not DSNodes,
+Virtual actions must be used to add actions to non-DSNode children,
 but they can also be used for DSNodes.  
   
 Virtual actions are not mounted in the node tree, therefore they use less memory. 
@@ -69,7 +69,7 @@ to organize with folders.
 
 If an action requires parameters, use DSAction.addParameter to describe the parameters:
 
-    action.addParameter("actionName", DSString.NULL, "This is documentation.")
+    action.addParameter("Parameter Name", DSString.NULL, "This is documentation.")
           .setEditor(DSMetadata.STR_EDITOR_TEXT_AREA);
 
 That method returns a DSMetadata instance for additional metadata about the parameter.
@@ -84,6 +84,8 @@ The types are:
 * CLOSED_TABLE - A finite sized table whose stream is closed when the row cursor is complete.
 * OPEN_TABLE - A finite sized table whose stream is left open once the row cursor is complete. 
 Updates can be sent through the ActionInvocation instance passed to the invoke method.
+* STREAM_TABLE - An infinite sized table (stream of rows).  The client can decide how many
+rows to cache in memory.
 * VOID - The default value, does not need to be specified.
 * VALUES - A single row table whose stream will be closed after the row is sent.
 
