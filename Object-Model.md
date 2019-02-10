@@ -1,11 +1,10 @@
 ## Overview
-This describes the object model is used to create a DSLink configuration database.  A configuration database is a hierarchy of nodes, values, actions and topics that encapsulate the unique functionality of any given DSLink.
+This describes the object model is used to create a DSLink configuration database.  A configuration database is a hierarchy of nodes, values, and actions that encapsulate the unique functionality of any given DSLink.
 
 - DSIObject
   - DSNode
   - DSIValue
   - DSAction
-  - DSITopic
 
 ## DSIObject
 Everything mounted in the node configuration database implements the DSIObject interface.
@@ -18,6 +17,3 @@ This interface is used for data (Strings, ints, timestamps, etc).  There is a sp
 
 ## DSAction
 Actions expose functions to DSA.
-
-## DSITopic
-Topics can be subscribed to for event notification.  Topics are internal to a link and have no correspondence to DSA.
