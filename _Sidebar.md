@@ -4,7 +4,7 @@ Developer Docs
 - [[DSLink Development Guide]]
 - [[Object Model]]
   - [[Actions]]
-  - [[Eventing]]
+  - [[Events]]
 - [[DSA Protocol Structure]]
 - [[Link File Structure]]
 - [[Link Node Structure]]
