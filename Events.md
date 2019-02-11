@@ -1,11 +1,12 @@
+The primary design goal is to eliminate object creation on high frequency events.
+
 In a nutshell, you subscribe to all events a node emits by passing an
-implementation of DSISubscriber to DSNode.subscribe.  The primary design goal
-is to eliminate object creation on high frequency events.
+implementation of DSISubscriber to DSNode.subscribe.  
 
 There is no programmatic way to learn what events are available but it is a
-future consideration the SDK will allow.
+future consideration.
 
-# Events
+# Default Events
 
 DSNode node has several built in events, they are:
 
@@ -15,7 +16,7 @@ DSNode node has several built in events, they are:
 - DSNode.METADATA_CHANGED
 - DSNode.VALUE_CHANGED
 
-Those are the string constants representing the ID of those events, there are
+Those are the string constants representing the ID of those events, there are also
 corresponding *_EVENT constants representing singleton DSEvent instances.
 
 DSNode subclasses can add additional events.  For example DSConnection has
@@ -36,6 +37,6 @@ To dispatch events, simply call DSNode.fire.
 
 # Filtering Events
 
-Subscribers can received all all kinds of events from a node.  If the
-subscriber is only interested in a subset of events, it is responsible for
-performing filtering.  DSEventFilter is a simple filter that can be used for this purpose.
+Subscribers can receive all kinds of events from a node.  If the
+subscriber is only interested in a subset of events, the subscriber is responsible for
+filtering.  DSEventFilter is a simple filter that can be used for this purpose.
