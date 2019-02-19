@@ -35,7 +35,7 @@ DSNode subclasses are where application specific logic is bound to the link arch
 
 [This guide provides information about org.iot.dsa.node.DSNodes](Nodes).
 
-All links must create a main node.  It is the hook for the rest of your functionality.  Then you will probably create additional nodes that will be descendants in the tree rooted by your main node.
+All links must create a main node.  It is the hook for the rest of your functionality.
 
 ### Main Node
 
