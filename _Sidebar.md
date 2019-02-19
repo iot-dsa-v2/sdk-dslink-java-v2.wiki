@@ -3,6 +3,7 @@
 Developer Docs
 - [[DSLink Development Guide]]
 - [[Object Model]]
+  - [[Nodes]]
   - [[Actions]]
   - [[Events]]
 - [[DSA Protocol Structure]]
