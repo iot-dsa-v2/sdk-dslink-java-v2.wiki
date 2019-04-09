@@ -33,7 +33,7 @@ recommended you get that running against a broker before continuing with this do
 
 DSNode subclasses are where application specific logic is bound to the link architecture.  
 
-[This guide provides information about org.iot.dsa.node.DSNodes](Nodes).
+[This guide provides information about org.iot.dsa.node.DSNode](Nodes).
 
 All links must create a main node.  It is the hook for the rest of your functionality.
 
@@ -51,7 +51,7 @@ The config _main-node_ must store the fully qualified class name of the root nod
 Actions allow allow responders to expose functionality in DSA that can't be
 modeled as node or values.
 
-[This guide provides information about org.iot.dsa.node.DSNodes](Nodes).
+[This guide provides information about actions](Actions).
 
 ### Metadata
 
