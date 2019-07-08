@@ -1,8 +1,6 @@
 Actions allow you to expose functionality much more complex than simple reads and writes.
 
-All actions subclass _org.iot.dsa.node.action.DSAction_. There are two methods to override, see the 
-[javadoc](https://jitpack.io/com/github/iot-dsa-v2/sdk-dslink-java-v2/dslink-v2/master-cf57b410b6-1/javadoc/org/iot/dsa/node/action/DSAction.html) 
-for details:
+All actions subclass _org.iot.dsa.node.action.DSAction_. There are two methods to override:
 
      public abstract ActionResult invoke(DSInfo target, ActionInvocation request);
 
@@ -28,9 +26,7 @@ Virtual actions are not mounted in the node tree, therefore they use less memory
 This can be very important on common nodes such as points.  The one drawback is 
 that the action has to be instantiated for every invocation.
 
-There are two methods to override, see the
-[javadoc](https://jitpack.io/com/github/iot-dsa-v2/sdk-dslink-java-v2/dslink-v2/master-SNAPSHOT/javadoc/org/iot/dsa/node/DSNode.html) 
-for details:
+There are two methods to override:
 
     public DSInfo getVirtualAction(DSInfo target, String name);
 
