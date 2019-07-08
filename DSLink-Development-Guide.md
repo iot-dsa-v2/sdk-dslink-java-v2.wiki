@@ -1,9 +1,9 @@
 ## Warning
 
-Only use org.iot.dsa APIs, do not use or depend on anything in the com.* packages.  
+Only use org.iot.dsa APIs, do not use or depend on anything in com.* packages.  
 
 Please utilize the 
-[Javadocs](https://jitpack.io/com/github/iot-dsa-v2/sdk-dslink-java-v2/dslink-v2/master-SNAPSHOT/javadoc/)
+[Javadocs](https://jitpack.io/com/github/iot-dsa-v2/sdk-dslink-java-v2/dslink-v2-api/master-SNAPSHOT/javadoc/)
 for the core sdk.  The more they're used, they better they'll get.
 
 ## Overview
